@@ -1,0 +1,115 @@
+:root{
+  --ok:#2ecc71;      /* xanh */
+  --warn:#f1c40f;    /* vàng */
+  --bad:#e74c3c;     /* đỏ */
+  --target:#333;     /* vạch target */
+  --grid:#eceff4;
+  --card:#f8fafc;
+  --ink:#0b1220;
+  --muted:#64748b;
+  --brand:#0a5bd3;   /* xanh chuyên nghiệp */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font: 14px/1.5 "Inter","Segoe UI",system-ui,Arial,sans-serif;
+}
+
+/* Header */
+.app-header{ padding:14px 22px; border-bottom:1px solid var(--grid); background:#fff; }
+.app-header .brand{display:flex; align-items:center; gap:10px}
+.app-header .brand .dot{width:10px; height:10px; border-radius:50%; background:var(--brand)}
+.app-header h1{margin:0; font-size:20px; font-weight:700}
+.app-header .hint{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+/* About section */
+.about{padding:8px 22px 0}
+.about .about-title{font-weight:700; margin-bottom:6px}
+.about .about-body{
+  display:flex; flex-wrap:wrap; gap:18px; padding:10px 12px;
+  background:#fff; border:1px solid var(--grid); border-radius:12px;
+  color:#1f2937; font-size:13.5px;
+}
+
+/* Grid layout */
+.layout{
+  display:grid;
+  /* mở rộng cột % Doanh thu: 0.95fr */
+  grid-template-columns: 1.8fr 1.2fr 0.95fr 430px; 
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "pct day rev table"
+    "ctrl ctrl ctrl table";
+  gap:14px;
+  padding:14px 22px 90px;
+}
+.pct{grid-area:pct}
+.day{grid-area:day}
+.rev{grid-area:rev}
+.table-card{grid-area:table}
+.controls{grid-area:ctrl}
+
+/* Card */
+.card{
+  background:var(--card);
+  border:1px solid var(--grid);
+  border-radius:14px; padding:12px;
+  min-height:360px; display:flex; flex-direction:column;
+  box-shadow:0 1px 0 rgba(2,8,20,.04), 0 1px 3px rgba(2,8,20,.06);
+}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
+.card h3{margin:0; font-size:15px; font-weight:700}
+
+/* Canvas fixed height to avoid collapsing */
+.card canvas{width:100% !important; height:320px !important; display:block}
+/* nếu muốn riêng % doanh thu cao hơn chút: */
+/* .rev canvas{ height:340px !important; } */
+
+/* Buttons */
+.btn{
+  padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+  border:1px solid var(--grid); background:#fff; color:#0b1220;
+}
+.btn.ghost{background:#fff}
+.btn.primary{background:var(--brand); color:#fff; border-color:var(--brand)}
+.btn:hover{filter:brightness(0.98)}
+
+/* Controls row */
+.controls{
+  background:#fff; border:1px solid var(--grid);
+  border-radius:14px; padding:10px 12px;
+  display:flex; gap:12px; align-items:center; min-height:56px;
+}
+.muted{color:var(--muted)}
+.chip{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin:0 4px 0 2px}
+.chip.ok{background:var(--ok)}
+.chip.warn{background:var(--warn)}
+.chip.bad{background:var(--bad)}
+.dash{display:inline-block; width:26px; height:0; border-top:2px dashed var(--target); vertical-align:middle; margin:0 4px}
+
+/* Table */
+.table-wrap{ overflow:auto; background:#fff; border-radius:12px; border:1px solid var(--grid) }
+table{ width:100%; border-collapse:collapse; font-size:13.5px; background:#fff }
+th,td{ border-bottom:1px solid var(--grid); padding:10px 12px; text-align:left }
+thead th{ position:sticky; top:0; background:#fff; z-index:2 }
+td input, td select{
+  width:100%; padding:8px 10px; border:1px solid var(--grid); border-radius:10px; font: 13.5px "Inter", Arial;
+}
+
+/* Không dùng legend nổi nữa */
+/* (nếu bạn còn giữ <div class="legend"> trong HTML thì ẩn đi) */
+.legend{ display:none !important; }
+
+/* Responsive */
+@media (max-width:1200px){
+  .layout{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "pct table"
+      "day table"
+      "rev table"
+      "ctrl table";
+  }
+}
